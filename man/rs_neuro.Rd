@@ -3,7 +3,7 @@
 \docType{data}
 \name{rs_neuro}
 \alias{rs_neuro}
-\title{Clinical Classification Dataset-neuro}
+\title{Disease Response and Clinical Classification Dataset-neuro}
 \format{
 A data frame with 18 columns:
 \describe{
@@ -37,7 +37,7 @@ rs_neuro
 A SDTM RS dataset containing item-level Clinical Dementia Rating (CDR) box scores for Alzheimer's Disease studies
 }
 \details{
-Clinical Classification Dataset-neuro
+Disease Response and Clinical Classification Dataset-neuro
 
 A SDTM RS dataset containing item-level Clinical Dementia Rating (CDR) box scores for Alzheimer's Disease studies
 

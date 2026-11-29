@@ -3,7 +3,7 @@
 \docType{data}
 \name{ft_neuro}
 \alias{ft_neuro}
-\title{Functional Test Dataset-neuro}
+\title{Functional Tests Dataset-neuro}
 \format{
 A data frame with 18 columns:
 \describe{
@@ -37,7 +37,7 @@ ft_neuro
 A SDTM FT dataset containing item-level Mini-Mental State Examination (MMSE) results for Alzheimer's Disease studies
 }
 \details{
-Functional Test Dataset-neuro
+Functional Tests Dataset-neuro
 
 A SDTM FT dataset containing item-level Mini-Mental State Examination (MMSE) results for Alzheimer's Disease studies
 
