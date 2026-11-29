@@ -258,7 +258,7 @@ for (var in names(labels)) {
   attr(rs_neuro[[var]], "label") <- labels[[var]]
 }
 
-attr(rs_neuro, "label") <- "Disease Response and Clin Classification"
+attr(rs_neuro, "label") <- "Disease Response and Clinical Classification"
 
 # Save dataset ----
 usethis::use_data(rs_neuro, overwrite = TRUE)
