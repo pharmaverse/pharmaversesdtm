@@ -156,6 +156,11 @@ dm_neuro: Demographic Dataset-neuro
 [Reference
 link](https://pharmaverse.github.io/pharmaversesdtm/reference/dm_neuro.html)
 
+ft_neuro: Functional Tests Dataset-neuro
+
+[Reference
+link](https://pharmaverse.github.io/pharmaversesdtm/reference/ft_neuro.html)
+
 lb_neuro: Laboratory Test Dataset-neuro
 
 [Reference
@@ -165,6 +170,11 @@ nv_neuro: Neurological Assessment Dataset-neuro
 
 [Reference
 link](https://pharmaverse.github.io/pharmaversesdtm/reference/nv_neuro.html)
+
+rs_neuro: Disease Response and Clinical Classification Dataset-neuro
+
+[Reference
+link](https://pharmaverse.github.io/pharmaversesdtm/reference/rs_neuro.html)
 
 suppnv_neuro: Supplemental for Neurological Assessment Dataset-neuro
 
