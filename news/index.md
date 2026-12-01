@@ -1,5 +1,34 @@
 # Changelog
 
+## pharmaversesdtm 1.6.0
+
+### New Features
+
+- Neurological disease specific SDTM datasets have been added:
+  `rs_neuro` item-level Clinical Dementia Rating (CDR) box scores and
+  `ft_neuro`: item-level Mini-Mental State Examination (MMSE) results.
+  ([\#258](https://github.com/pharmaverse/pharmaversesdtm/issues/258))
+
+- Oncology response data for PCWG4 criteria (`rs_onco_pcwg4`) was added.
+  ([\#261](https://github.com/pharmaverse/pharmaversesdtm/issues/261))
+
+### Various
+
+Developer Notes
+
+- Updated `oe_ophtha` to remove post dose records for OETESTCD “AREA”.
+  ([\#255](https://github.com/pharmaverse/pharmaversesdtm/issues/255))
+
+- Added clickable links to personal websites or GitHub profiles in the
+  home page sidebar for every
+  [pharmaversesdtm](https://pharmaverse.github.io/pharmaversesdtm/)
+  author.
+  ([\#252](https://github.com/pharmaverse/pharmaversesdtm/issues/252))
+
+- Fixed an issue with newly added documentation tool tips not appearing
+  as expected.
+  ([\#251](https://github.com/pharmaverse/pharmaversesdtm/issues/251))
+
 ## pharmaversesdtm 1.5.0
 
 CRAN release: 2026-07-01

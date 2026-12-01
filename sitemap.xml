@@ -23,6 +23,7 @@
 <url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/ex_ophtha.html</loc></url>
 <url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/ex_vaccine.html</loc></url>
 <url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/face_vaccine.html</loc></url>
+<url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/ft_neuro.html</loc></url>
 <url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/get_terms.html</loc></url>
 <url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/index.html</loc></url>
 <url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/is_ada.html</loc></url>
@@ -41,12 +42,14 @@
 <url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/pp.html</loc></url>
 <url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/qs_metabolic.html</loc></url>
 <url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/qs_ophtha.html</loc></url>
+<url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/rs_neuro.html</loc></url>
 <url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/rs_onco.html</loc></url>
 <url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/rs_onco_ca125.html</loc></url>
 <url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/rs_onco_imwg.html</loc></url>
 <url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/rs_onco_irecist.html</loc></url>
 <url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/rs_onco_lymphoma.html</loc></url>
 <url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/rs_onco_pcwg3.html</loc></url>
+<url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/rs_onco_pcwg4.html</loc></url>
 <url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/rs_onco_recist.html</loc></url>
 <url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/sc_ophtha.html</loc></url>
 <url><loc>https://pharmaverse.github.io/pharmaversesdtm/reference/sdg_db.html</loc></url>

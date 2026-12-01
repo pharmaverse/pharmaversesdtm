@@ -67,10 +67,14 @@
   : Procedure Agents Dataset-neuro
 - [`dm_neuro`](https://pharmaverse.github.io/pharmaversesdtm/reference/dm_neuro.md)
   : Demographic Dataset-neuro
+- [`ft_neuro`](https://pharmaverse.github.io/pharmaversesdtm/reference/ft_neuro.md)
+  : Functional Tests Dataset-neuro
 - [`lb_neuro`](https://pharmaverse.github.io/pharmaversesdtm/reference/lb_neuro.md)
   : Laboratory Test Dataset-neuro
 - [`nv_neuro`](https://pharmaverse.github.io/pharmaversesdtm/reference/nv_neuro.md)
   : Neurological Assessment Dataset-neuro
+- [`rs_neuro`](https://pharmaverse.github.io/pharmaversesdtm/reference/rs_neuro.md)
+  : Disease Response and Clinical Classification Dataset-neuro
 - [`suppnv_neuro`](https://pharmaverse.github.io/pharmaversesdtm/reference/suppnv_neuro.md)
   : Supplemental for Neurological Assessment Dataset-neuro
 
@@ -90,6 +94,8 @@
   : Disease Response (Lymphoma Lugano 2014)
 - [`rs_onco_pcwg3`](https://pharmaverse.github.io/pharmaversesdtm/reference/rs_onco_pcwg3.md)
   : Disease Response (PCWG3) for Oncology
+- [`rs_onco_pcwg4`](https://pharmaverse.github.io/pharmaversesdtm/reference/rs_onco_pcwg4.md)
+  : Disease Response (PCWG4) for Oncology
 - [`rs_onco_recist`](https://pharmaverse.github.io/pharmaversesdtm/reference/rs_onco_recist.md)
   : Disease Response (RECIST 1.1) for Oncology
 - [`supprs_onco_ca125`](https://pharmaverse.github.io/pharmaversesdtm/reference/supprs_onco_ca125.md)

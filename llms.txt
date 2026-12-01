@@ -155,6 +155,10 @@ is read by `data-raw/create_sdtms_data.R` to help generate:
     or structure.
   - Assigning or updating the dataset therapeutic area (used for
     reference-page grouping).
+- Install the package locally, e.g., by calling
+  `pak::local_install(upgrade = FALSE)`. This ensures that the
+  `create_sdtms_data.R` script in the next step finds the new dataset as
+  it reads the data from the installed version.
 - Run `data-raw/create_sdtms_data.R` in order to update `NAMESPACE` and
   update the `.Rd` files in `man/`.
 - Add your GitHub handle to `.github/CODEOWNERS`.
@@ -253,10 +257,14 @@ G Gayatri, Pooja Kumari, Sadchla Mascary, Kangjie Zhang and Zelos Zhu.
   : Procedure Agents Dataset-neuro
 - [`dm_neuro`](https://pharmaverse.github.io/pharmaversesdtm/reference/dm_neuro.md)
   : Demographic Dataset-neuro
+- [`ft_neuro`](https://pharmaverse.github.io/pharmaversesdtm/reference/ft_neuro.md)
+  : Functional Tests Dataset-neuro
 - [`lb_neuro`](https://pharmaverse.github.io/pharmaversesdtm/reference/lb_neuro.md)
   : Laboratory Test Dataset-neuro
 - [`nv_neuro`](https://pharmaverse.github.io/pharmaversesdtm/reference/nv_neuro.md)
   : Neurological Assessment Dataset-neuro
+- [`rs_neuro`](https://pharmaverse.github.io/pharmaversesdtm/reference/rs_neuro.md)
+  : Disease Response and Clinical Classification Dataset-neuro
 - [`suppnv_neuro`](https://pharmaverse.github.io/pharmaversesdtm/reference/suppnv_neuro.md)
   : Supplemental for Neurological Assessment Dataset-neuro
 
@@ -276,6 +284,8 @@ G Gayatri, Pooja Kumari, Sadchla Mascary, Kangjie Zhang and Zelos Zhu.
   : Disease Response (Lymphoma Lugano 2014)
 - [`rs_onco_pcwg3`](https://pharmaverse.github.io/pharmaversesdtm/reference/rs_onco_pcwg3.md)
   : Disease Response (PCWG3) for Oncology
+- [`rs_onco_pcwg4`](https://pharmaverse.github.io/pharmaversesdtm/reference/rs_onco_pcwg4.md)
+  : Disease Response (PCWG4) for Oncology
 - [`rs_onco_recist`](https://pharmaverse.github.io/pharmaversesdtm/reference/rs_onco_recist.md)
   : Disease Response (RECIST 1.1) for Oncology
 - [`supprs_onco_ca125`](https://pharmaverse.github.io/pharmaversesdtm/reference/supprs_onco_ca125.md)
