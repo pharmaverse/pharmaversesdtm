@@ -1,3 +1,14 @@
+# pharmaversesdtm (development version)
+
+## New Features
+
+- Added three CSF biomarkers to `lb_neuro`: Total Tau (`TAU`), Amyloid Beta 42
+  (`AMYLB42`), and phosphorylated Tau-181 (`TAU181P`). Values are correlated with
+  amyloid burden (derived from CENTILOID status) so that amyloid-positive subjects
+  show elevated CSF tau and reduced CSF Aβ42 — consistent with AD pathology. A new
+  `LBSPEC` variable has also been added to the dataset to distinguish CSF from plasma
+  specimens for tests measured in both matrices. (#266)
+
 # pharmaversesdtm 1.6.0
 
 ## New Features

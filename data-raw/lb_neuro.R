@@ -76,8 +76,9 @@ create_asyn_record <- function(usubjid, visitnum, visit, visitdy, lbdtc, lbdy, t
     USUBJID = usubjid,
     LBSEQ = "missing",
     LBTESTCD = "ASYNASAA",
-    LBTEST = "Alpha Synuclein Seed Amplification Assay (CSF)",
+    LBTEST = "Alpha Synuclein Seed Amplification Assay",
     LBCAT = "Biomarkers",
+    LBSPEC = "CSF",
     LBORRES = lborres,
     LBORRESU = NA_character_,
     LBORNRLO = NA_character_,
@@ -226,8 +227,9 @@ create_ratio_record <- function(
     DOMAIN    = "LB",
     USUBJID   = usubjid,
     LBTESTCD  = "PTAU217",
-    LBTEST    = "Lumipulse G pTau 217 Plasma",
+    LBTEST    = "Lumipulse G pTau 217",
     LBCAT     = "Biomarkers",
+    LBSPEC    = "PLASMA",
     LBORRES   = sprintf("%.4f", ptau_value),
     LBORRESU  = "pg/mL",
     LBSTRESC  = sprintf("%.4f", ptau_value),
@@ -241,14 +243,15 @@ create_ratio_record <- function(
     LBDY      = lbdy
   )
 
-  # ---- Aβ42 record ----
+  # ---- Aβ42 plasma record ----
   amyloid_record <- tibble(
     STUDYID   = "CDISCPILOT01",
     DOMAIN    = "LB",
     USUBJID   = usubjid,
     LBTESTCD  = "AMYLB42",
-    LBTEST    = "Lumipulse G Beta-Amyloid 1-42-N Plasma",
+    LBTEST    = "Lumipulse G Beta-Amyloid 1-42-N",
     LBCAT     = "Biomarkers",
+    LBSPEC    = "PLASMA",
     LBORRES   = sprintf("%.1f", amyloid_value),
     LBORRESU  = "pg/mL",
     LBSTRESC  = sprintf("%.1f", amyloid_value),
@@ -268,8 +271,9 @@ create_ratio_record <- function(
     DOMAIN    = "LB",
     USUBJID   = usubjid,
     LBTESTCD  = "PTAB42R",
-    LBTEST    = "Lumipulse G pTau 217/Beta-Amyloid 1-42 Plasma Ratio",
+    LBTEST    = "Lumipulse G pTau 217/Beta-Amyloid 1-42 Ratio",
     LBCAT     = "Biomarkers",
+    LBSPEC    = "PLASMA",
     LBORRES   = sprintf("%.5f", ratio_value),
     LBORNRLO  = "0.00370",
     LBORNRHI  = "0.00738",
@@ -343,6 +347,7 @@ create_ptau_181_record <- function(
     LBTESTCD  = "TAU181P",
     LBTEST    = "Elecsys Tau Protein Phosphorylated 181",
     LBCAT     = "Biomarkers",
+    LBSPEC    = "PLASMA",
     LBORRES   = sprintf("%.3f", ptau_value),
     LBORRESU  = "pg/mL",
     LBSTRESC  = sprintf("%.3f", ptau_value),
@@ -377,14 +382,164 @@ ptau_181_records <- visit_all %>%
   ) %>%
   ungroup()
 
+# CSF Total Tau and Amyloid Beta 42 data generation
+
+# Create CSF TAU and AMYLB42 records for one subject-visit ----
+# Clinical context:
+#   - CSF Total Tau (TAU): elevated in AD (> 400 pg/mL indicates neurodegeneration)
+#   - CSF Amyloid Beta 42 (AMYLB42): reduced in AD (< 1000 pg/mL reflects amyloid plaque
+#     sequestration in the brain, inverse of amyloid burden)
+# Values are linked to amyloid status (crit1fl): amyloid-positive subjects (CRIT1FL="N",
+# CENTILOID >= 24.1) show high TAU and low AMYLB42; amyloid-negative subjects show the reverse.
+create_csf_biomarker_record <- function(
+  usubjid,
+  visitnum,
+  visit,
+  visitdy,
+  lbdtc,
+  lbdy,
+  crit1fl
+) {
+  # Offset seed to avoid collisions with pTau-181 records (same usubjid + visitnum pattern)
+  set.seed(as.numeric(gsub("\\D", "", usubjid)) + visitnum + 999)
+
+  # ---- CSF Total Tau (TAU) ----
+  # Amyloid positive (CRIT1FL="N") → elevated tau; amyloid negative (CRIT1FL="Y") → normal tau
+  tau_value <- case_when(
+    crit1fl == "N" ~ runif(1, min = 350, max = 800),
+    crit1fl == "Y" ~ runif(1, min = 80, max = 280),
+    TRUE ~ runif(1, min = 180, max = 450)
+  )
+
+  tau_lbnrind <- if_else(tau_value > 400, "HIGH", "NORMAL")
+
+  tau_record <- tibble(
+    STUDYID  = "CDISCPILOT01",
+    DOMAIN   = "LB",
+    USUBJID  = usubjid,
+    LBTESTCD = "TAU",
+    LBTEST   = "Elecsys Total Tau",
+    LBCAT    = "Biomarkers",
+    LBSPEC   = "CSF",
+    LBORRES  = sprintf("%.1f", tau_value),
+    LBORRESU = "pg/mL",
+    LBORNRLO = NA_character_,
+    LBORNRHI = "400",
+    LBSTRESC = sprintf("%.1f", tau_value),
+    LBSTRESN = tau_value,
+    LBSTRESU = "pg/mL",
+    LBSTNRLO = NA_real_,
+    LBSTNRHI = 400,
+    LBNRIND  = tau_lbnrind,
+    LBBLFL   = ifelse(visit == "BASELINE", "Y", NA_character_),
+    VISITNUM = visitnum,
+    VISIT    = visit,
+    VISITDY  = visitdy,
+    LBDTC    = lbdtc,
+    LBDY     = lbdy
+  )
+
+  # ---- CSF Amyloid Beta 42 (AMYLB42) ----
+  # Amyloid positive (CRIT1FL="N") → reduced CSF Aβ42; amyloid negative (CRIT1FL="Y") → normal
+  ab42_value <- case_when(
+    crit1fl == "N" ~ runif(1, min = 300, max = 700),
+    crit1fl == "Y" ~ runif(1, min = 900, max = 1600),
+    TRUE ~ runif(1, min = 600, max = 1100)
+  )
+
+  ab42_lbnrind <- if_else(ab42_value < 1000, "LOW", "NORMAL")
+
+  ab42_record <- tibble(
+    STUDYID  = "CDISCPILOT01",
+    DOMAIN   = "LB",
+    USUBJID  = usubjid,
+    LBTESTCD = "AMYLB42",
+    LBTEST   = "Elecsys Beta-Amyloid 1-42",
+    LBCAT    = "Biomarkers",
+    LBSPEC   = "CSF",
+    LBORRES  = sprintf("%.1f", ab42_value),
+    LBORRESU = "pg/mL",
+    LBORNRLO = "1000",
+    LBORNRHI = NA_character_,
+    LBSTRESC = sprintf("%.1f", ab42_value),
+    LBSTRESN = ab42_value,
+    LBSTRESU = "pg/mL",
+    LBSTNRLO = 1000,
+    LBSTNRHI = NA_real_,
+    LBNRIND  = ab42_lbnrind,
+    LBBLFL   = ifelse(visit == "BASELINE", "Y", NA_character_),
+    VISITNUM = visitnum,
+    VISIT    = visit,
+    VISITDY  = visitdy,
+    LBDTC    = lbdtc,
+    LBDY     = lbdy
+  )
+
+  # ---- CSF pTau-181 (TAU181P) ----
+  # Roche Elecsys pTau-181 CSF assay; cutoff ~27 pg/mL.
+  # Elevated in amyloid-positive subjects, complementing plasma TAU181P biomarker.
+  csf_ptau181_value <- case_when(
+    crit1fl == "N" ~ runif(1, min = 30, max = 120),
+    crit1fl == "Y" ~ runif(1, min = 10, max = 24),
+    TRUE ~ runif(1, min = 20, max = 40)
+  )
+
+  csf_ptau181_lbnrind <- if_else(csf_ptau181_value > 27, "HIGH", "NORMAL")
+
+  csf_ptau181_record <- tibble(
+    STUDYID  = "CDISCPILOT01",
+    DOMAIN   = "LB",
+    USUBJID  = usubjid,
+    LBTESTCD = "TAU181P",
+    LBTEST   = "Elecsys Tau Protein Phosphorylated 181",
+    LBCAT    = "Biomarkers",
+    LBSPEC   = "CSF",
+    LBORRES  = sprintf("%.2f", csf_ptau181_value),
+    LBORRESU = "pg/mL",
+    LBORNRLO = NA_character_,
+    LBORNRHI = "27",
+    LBSTRESC = sprintf("%.2f", csf_ptau181_value),
+    LBSTRESN = csf_ptau181_value,
+    LBSTRESU = "pg/mL",
+    LBSTNRLO = NA_real_,
+    LBSTNRHI = 27,
+    LBNRIND  = csf_ptau181_lbnrind,
+    LBBLFL   = ifelse(visit == "BASELINE", "Y", NA_character_),
+    VISITNUM = visitnum,
+    VISIT    = visit,
+    VISITDY  = visitdy,
+    LBDTC    = lbdtc,
+    LBDY     = lbdy
+  )
+
+  bind_rows(tau_record, ab42_record, csf_ptau181_record)
+}
+
+# Generate all CSF TAU, AMYLB42, and TAU181P records ----
+csf_records <- visit_all %>%
+  left_join(subject_chars, by = "USUBJID") %>%
+  rowwise() %>%
+  do(
+    create_csf_biomarker_record(
+      usubjid  = .$USUBJID,
+      visitnum = .$VISITNUM,
+      visit    = .$VISIT,
+      visitdy  = .$LBDY,
+      lbdtc    = .$LBDTC,
+      lbdy     = .$LBDY,
+      crit1fl  = .$CRIT1FL
+    )
+  ) %>%
+  ungroup()
+
 # Add sequence numbers and finalize
-lb_neuro <- bind_rows(asyn_records, ratio_records, ptau_181_records) %>%
+lb_neuro <- bind_rows(asyn_records, ratio_records, ptau_181_records, csf_records) %>%
   arrange(USUBJID, VISITNUM) %>%
   group_by(USUBJID) %>%
   mutate(LBSEQ = row_number()) %>%
   ungroup() %>%
   select(
-    STUDYID, DOMAIN, USUBJID, LBSEQ, LBTESTCD, LBTEST, LBCAT,
+    STUDYID, DOMAIN, USUBJID, LBSEQ, LBTESTCD, LBTEST, LBCAT, LBSPEC,
     LBORRES, LBORRESU, LBORNRLO, LBORNRHI, LBSTRESC, LBSTRESN,
     LBSTRESU, LBSTNRLO, LBSTNRHI, LBNRIND, LBBLFL,
     VISITNUM, VISIT, VISITDY, LBDTC, LBDY
@@ -411,9 +566,9 @@ if (!all(nchar(lb_neuro$LBTESTCD) <= 8)) {
   cli_abort("The length of values in 'lb_neuro$LBTESTCD' must not exceed 8 characters.")
 }
 
-# Check for one record per subject per visit
+# Check for one record per subject per visit per specimen type
 visit_counts <- lb_neuro %>%
-  count(USUBJID, LBTESTCD, VISIT) %>%
+  count(USUBJID, LBTESTCD, LBSPEC, VISIT) %>%
   filter(n > 1)
 
 if (nrow(visit_counts) > 0) {
@@ -429,6 +584,7 @@ labels <- list(
   LBTESTCD = "Lab Test or Examination Short Name",
   LBTEST = "Lab Test or Examination Name",
   LBCAT = "Category for Lab Test",
+  LBSPEC = "Specimen Type for the Measurement",
   LBORRES = "Result or Finding in Original Units",
   LBORRESU = "Original Units",
   LBORNRLO = "Reference Range Lower Limit in Orig Unit",
