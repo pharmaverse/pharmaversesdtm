@@ -76,7 +76,7 @@ create_asyn_record <- function(usubjid, visitnum, visit, visitdy, lbdtc, lbdy, t
     USUBJID = usubjid,
     LBSEQ = "missing",
     LBTESTCD = "ASYNASAA",
-    LBTEST = "Alpha Synuclein Seed Amplification Assay (CSF)",
+    LBTEST = "Alpha Synuclein Seed Amplification Assay",
     LBCAT = "Biomarkers",
     LBSPEC = "CSF",
     LBORRES = lborres,
@@ -227,7 +227,7 @@ create_ratio_record <- function(
     DOMAIN    = "LB",
     USUBJID   = usubjid,
     LBTESTCD  = "PTAU217",
-    LBTEST    = "Lumipulse G pTau 217 Plasma",
+    LBTEST    = "Lumipulse G pTau 217",
     LBCAT     = "Biomarkers",
     LBSPEC    = "PLASMA",
     LBORRES   = sprintf("%.4f", ptau_value),
@@ -249,7 +249,7 @@ create_ratio_record <- function(
     DOMAIN    = "LB",
     USUBJID   = usubjid,
     LBTESTCD  = "AMYLB42",
-    LBTEST    = "Lumipulse G Beta-Amyloid 1-42-N Plasma",
+    LBTEST    = "Lumipulse G Beta-Amyloid 1-42-N",
     LBCAT     = "Biomarkers",
     LBSPEC    = "PLASMA",
     LBORRES   = sprintf("%.1f", amyloid_value),
@@ -271,7 +271,7 @@ create_ratio_record <- function(
     DOMAIN    = "LB",
     USUBJID   = usubjid,
     LBTESTCD  = "PTAB42R",
-    LBTEST    = "Lumipulse G pTau 217/Beta-Amyloid 1-42 Plasma Ratio",
+    LBTEST    = "Lumipulse G pTau 217/Beta-Amyloid 1-42 Ratio",
     LBCAT     = "Biomarkers",
     LBSPEC    = "PLASMA",
     LBORRES   = sprintf("%.5f", ratio_value),
@@ -407,8 +407,8 @@ create_csf_biomarker_record <- function(
   # Amyloid positive (CRIT1FL="N") → elevated tau; amyloid negative (CRIT1FL="Y") → normal tau
   tau_value <- case_when(
     crit1fl == "N" ~ runif(1, min = 350, max = 800),
-    crit1fl == "Y" ~ runif(1, min = 80,  max = 280),
-    TRUE           ~ runif(1, min = 180, max = 450)
+    crit1fl == "Y" ~ runif(1, min = 80, max = 280),
+    TRUE ~ runif(1, min = 180, max = 450)
   )
 
   tau_lbnrind <- if_else(tau_value > 400, "HIGH", "NORMAL")
@@ -418,8 +418,8 @@ create_csf_biomarker_record <- function(
     DOMAIN   = "LB",
     USUBJID  = usubjid,
     LBTESTCD = "TAU",
-    LBTEST   = "Tau Protein",
-    LBCAT    = "CHEMISTRY",
+    LBTEST   = "Elecsys Total Tau",
+    LBCAT    = "Biomarkers",
     LBSPEC   = "CSF",
     LBORRES  = sprintf("%.1f", tau_value),
     LBORRESU = "pg/mL",
@@ -442,9 +442,9 @@ create_csf_biomarker_record <- function(
   # ---- CSF Amyloid Beta 42 (AMYLB42) ----
   # Amyloid positive (CRIT1FL="N") → reduced CSF Aβ42; amyloid negative (CRIT1FL="Y") → normal
   ab42_value <- case_when(
-    crit1fl == "N" ~ runif(1, min = 300,  max = 700),
-    crit1fl == "Y" ~ runif(1, min = 900,  max = 1600),
-    TRUE           ~ runif(1, min = 600,  max = 1100)
+    crit1fl == "N" ~ runif(1, min = 300, max = 700),
+    crit1fl == "Y" ~ runif(1, min = 900, max = 1600),
+    TRUE ~ runif(1, min = 600, max = 1100)
   )
 
   ab42_lbnrind <- if_else(ab42_value < 1000, "LOW", "NORMAL")
@@ -454,8 +454,8 @@ create_csf_biomarker_record <- function(
     DOMAIN   = "LB",
     USUBJID  = usubjid,
     LBTESTCD = "AMYLB42",
-    LBTEST   = "Amyloid Beta 42",
-    LBCAT    = "CHEMISTRY",
+    LBTEST   = "Elecsys Beta-Amyloid 1-42",
+    LBCAT    = "Biomarkers",
     LBSPEC   = "CSF",
     LBORRES  = sprintf("%.1f", ab42_value),
     LBORRESU = "pg/mL",
@@ -479,9 +479,9 @@ create_csf_biomarker_record <- function(
   # Roche Elecsys pTau-181 CSF assay; cutoff ~27 pg/mL.
   # Elevated in amyloid-positive subjects, complementing plasma TAU181P biomarker.
   csf_ptau181_value <- case_when(
-    crit1fl == "N" ~ runif(1, min = 30,  max = 120),
-    crit1fl == "Y" ~ runif(1, min = 10,  max = 24),
-    TRUE           ~ runif(1, min = 20,  max = 40)
+    crit1fl == "N" ~ runif(1, min = 30, max = 120),
+    crit1fl == "Y" ~ runif(1, min = 10, max = 24),
+    TRUE ~ runif(1, min = 20, max = 40)
   )
 
   csf_ptau181_lbnrind <- if_else(csf_ptau181_value > 27, "HIGH", "NORMAL")
@@ -491,8 +491,8 @@ create_csf_biomarker_record <- function(
     DOMAIN   = "LB",
     USUBJID  = usubjid,
     LBTESTCD = "TAU181P",
-    LBTEST   = "Tau Protein Phosphorylated 181",
-    LBCAT    = "CHEMISTRY",
+    LBTEST   = "Elecsys Tau Protein Phosphorylated 181",
+    LBCAT    = "Biomarkers",
     LBSPEC   = "CSF",
     LBORRES  = sprintf("%.2f", csf_ptau181_value),
     LBORRESU = "pg/mL",

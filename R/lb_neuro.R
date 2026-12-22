@@ -10,7 +10,7 @@
 #' @keywords dataset neurology
 #' @description A SDTM LB domain dataset containing laboratory test results for Alzheimer's Disease studies
 #' @docType data
-#' @format A data frame with 23 columns:
+#' @format A data frame with 24 columns:
 #'   \describe{
 #'     \item{STUDYID}{Study Identifier}
 #'     \item{DOMAIN}{Domain Abbreviation}
@@ -19,6 +19,7 @@
 #'     \item{LBTESTCD}{Lab Test or Examination Short Name}
 #'     \item{LBTEST}{Lab Test or Examination Name}
 #'     \item{LBCAT}{Category for Lab Test}
+#'     \item{LBSPEC}{Specimen Type for the Measurement}
 #'     \item{LBORRES}{Result or Finding in Original Units}
 #'     \item{LBORRESU}{Original Units}
 #'     \item{LBORNRLO}{Reference Range Lower Limit in Orig Unit}
@@ -38,12 +39,14 @@
 #'   }
 #'
 #' @source Constructed by {admiralneuro} developers
-#' @details Contains a set of 5 unique Test Short Names and Test Names: \tabular{ll}{
+#' @details Contains a set of 7 unique Test Short Names and Test Names: \tabular{ll}{
 #'   \strong{LBTESTCD} \tab \strong{LBTEST} \cr
-#'   AMYLB42  \tab Lumipulse G Beta-Amyloid 1-42-N Plasma             \cr
-#'   ASYNASAA \tab Alpha Synuclein Seed Amplification Assay (CSF)     \cr
-#'   PTAB42R  \tab Lumipulse G pTau 217/Beta-Amyloid 1-42 Plasma Ratio\cr
-#'   PTAU217  \tab Lumipulse G pTau 217 Plasma                        \cr
+#'   AMYLB42  \tab Lumipulse G Beta-Amyloid 1-42-N             \cr
+#'   AMYLB42  \tab Elecsys Beta-Amyloid 1-42                   \cr
+#'   ASYNASAA \tab Alpha Synuclein Seed Amplification Assay    \cr
+#'   PTAB42R  \tab Lumipulse G pTau 217/Beta-Amyloid 1-42 Ratio\cr
+#'   PTAU217  \tab Lumipulse G pTau 217                        \cr
+#'   TAU      \tab Elecsys Total Tau                           \cr
 #'   TAU181P  \tab Elecsys Tau Protein Phosphorylated 181
 #' }
 
